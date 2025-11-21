@@ -60,8 +60,10 @@ const THEME = {
   inputBg: 'rgba(255, 255, 255, 0.03)',
 };
 
-const CONTROLLER_SVG = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 120 80" fill="none"><path d="M30 40c0-12 10-22 22-22h16c12 0 22 10 22 22 0 10-6 20-16 20l-10-5H56l-10 5c-10 0-16-10-16-20z" stroke="#ffffff" stroke-width="2" opacity="0.07"/><circle cx="40" cy="40" r="5" fill="#ffffff" opacity="0.07"/><rect x="36" y="36" width="8" height="8" fill="none" stroke="#ffffff" opacity="0.07"/><circle cx="82" cy="36" r="4" fill="#ffffff" opacity="0.07"/><circle cx="90" cy="44" r="4" fill="#ffffff" opacity="0.07"/></svg>');
-const BG_PATTERN = 'url("data:image/svg+xml,' + CONTROLLER_SVG + '")';
+const CONTROLLER_SVG = encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 120 80" fill="none"><path d="M30 40c0-12 10-22 22-22h16c12 0 22 10 22 22 0 10-6 20-16 20l-10-5H56l-10 5c-10 0-16-10-16-20z" stroke="#ffffff" stroke-width="2" opacity="0.07"/><circle cx="40" cy="40" r="5" fill="#ffffff" opacity="0.07"/><rect x="36" y="36" width="8" height="8" fill="none" stroke="#ffffff" opacity="0.07"/><circle cx="82" cy="36" r="4" fill="#ffffff" opacity="0.07"/><circle cx="90" cy="44" r="4" fill="#ffffff" opacity="0.07"/></svg>'
+);
+const BG_PATTERN = `url("data:image/svg+xml,${CONTROLLER_SVG}")`;
 
 function App() {
   const [profile, setProfile] = useState({
@@ -335,10 +337,7 @@ function App() {
     <Box
       sx={{
         minHeight: '100vh',
-        bgcolor: THEME.bg,
-        backgroundImage: BG_PATTERN,
-        backgroundRepeat: 'repeat',
-        backgroundSize: '180px 120px',
+        bgcolor: 'transparent',
         py: 4,
         color: 'white',
         display: 'flex',
@@ -352,6 +351,18 @@ function App() {
       }}
     >
       <GlobalStyles styles={{
+        body: {
+          minHeight: '100vh',
+          backgroundColor: THEME.bg,
+          backgroundImage: `${THEME.bgGradient}, ${BG_PATTERN}`,
+          backgroundBlendMode: 'screen',
+          backgroundRepeat: 'repeat',
+          backgroundSize: '180px 120px',
+          color: '#ffffff',
+        },
+        '#root': {
+          minHeight: '100vh',
+        },
         '::selection': {
           backgroundColor: 'rgba(0, 229, 255, 0.3)',
           color: '#ffffff',
