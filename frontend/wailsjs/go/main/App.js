@@ -21,3 +21,7 @@ export function SaveProfile(arg1) {
 export function SelectAvatar() {
   return window['go']['main']['App']['SelectAvatar']();
 }
+
+export function SetTheme(arg1) {
+  return window['go']['main']['App']['SetTheme'](arg1);
+}

@@ -20,26 +20,25 @@ func main() {
 	err := wails.Run(&options.App{
 		Title:     "Matchino - Gamer Profile Manager",
 		Width:     1200,
-		Height:    800,
+		Height:    840,
 		MinWidth:  1200,
-		MinHeight: 800,
+		MinHeight: 840,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
 		Windows: &windows.Options{
 			CustomTheme: &windows.ThemeSettings{
 				DarkModeTitleBar:   windows.RGB(10, 10, 10),
-				DarkModeTitleText:  windows.RGB(10, 10, 10),
+				DarkModeTitleText:  windows.RGB(255, 255, 255),
 				DarkModeBorder:     windows.RGB(0, 229, 255),
-				LightModeTitleBar:  windows.RGB(10, 10, 10),
-				LightModeTitleText: windows.RGB(255, 255, 255),
-				LightModeBorder:    windows.RGB(0, 229, 255),
+				LightModeTitleBar:  windows.RGB(245, 247, 250),
+				LightModeTitleText: windows.RGB(26, 26, 26),
+				LightModeBorder:    windows.RGB(0, 136, 204),
 			},
 			DisableWindowIcon:    true,
 			WebviewIsTransparent: false,
-			IsZoomControlEnabled: true,
 		},
-		BackgroundColour: &options.RGBA{R: 102, G: 126, B: 234, A: 1},
+		BackgroundColour: &options.RGBA{R: 10, G: 10, B: 10, A: 1},
 
 		OnStartup: app.startup,
 		Bind: []interface{}{
